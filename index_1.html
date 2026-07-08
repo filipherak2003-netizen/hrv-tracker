@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HRV & spánek</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAMK0lEQVR4nO3dTZbT5hpG0eIuWh4Jw4CRwzAYzm2QFQgUVf6T9H46ezeTNGSV/RxZItSHy+XyAkDP/44+AACOIQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQ9fHoA4DRvn/5/Oc//PT1286HAVv4cLlcjj4GmOjV6f+VDLA6t4DgFe+u/5X/DUwmAPC765ddA1iaAMB/3LrpGsC6BAB+um/NNYBFCQBAlADAPx65kPclgBUJALy8PLzgn75+0wCWIwDwBNafFQkAQJQAwNOu330PYC0CABAlAABRAgAQJQDwTB4DsBABAIgSAOpcs5MlAABRAgBP5isFqxAAgCgBAIgSANLcrqFMAOD5dIUlCABAlAAARAkAQJQAAEQJAF2bPqr1HJj5BAAgSgAAogQAIEoAYCseAzCcABBlnUEAAKIEACBKAGBDbjQxmQAARAkAQJQAUOTODLwIAGxNbBhLAACiBAAgSgAAogSAHDfl4QcBgM1JDjMJAECUAABECQBAlADAHjwGYCABoMUQw78EACBKAACiBAB24u4T0wgAQJQAEOIaHH4lAABRAgD78RWEUQQAIEoAAKIEACBKAKhw/x1+IwCwKx1iDgEAiBIAgCgBgGt9+vrt6EOAZxIAEkbdeR91MJQJANzAlwDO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ACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAg6v8sP3w0X032YwAAAABJRU5ErkJggg==">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAMK0lEQVR4nO3dTZbT5hpG0eIuWh4Jw4CRwzAYzm2QFQgUVf6T9H46ezeTNGSV/RxZItSHy+XyAkDP/44+AACOIQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQ9fHoA4DRvn/5/Oc//PT1286HAVv4cLlcjj4GmOjV6f+VDLA6t4DgFe+u/5X/DUwmAPC765ddA1iaAMB/3LrpGsC6BAB+um/NNYBFCQBAlADAPx65kPclgBUJALy8PLzgn75+0wCWIwDwBNafFQkAQJQAwNOu330PYC0CABAlAABRAgAQJQDwTB4DsBABAIgSAOpcs5MlAABRAgBP5isFqxAAgCgBAIgSANLcrqFMAOD5dIUlCABAlAAARAkAQJQAAEQJAF2bPqr1HJj5BAAgSgAAogQAIEoAYCseAzCcABBlnUEAAKIEACBKAGBDbjQxmQAARAkAQJQAUOTODLwIAGxNbBhLAACiBAAgSgAAogSAHDfl4QcBgM1JDjMJAECUAABECQBAlADAHjwGYCABoMUQw78EACBKAACiBAB24u4T0wgAQJQAEOIaHH4lAABRAgD78RWEUQQAIEoAAKIEACBKAKhw/x1+IwCwKx1iDgEAiBIAgCgBgGt9+vrt6EOAZxIAEkbdeR91MJQJANzAlwDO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ACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAg6v8sP3w0X032YwAAAABJRU5ErkJggg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2b28;
+    --ink-soft:#5b6b66;
+    --ink-faint:#93a19c;
+    --cream:#faf7f1;
+    --card:#ffffff;
+    --line:#e4ded2;
+    --teal:#0f6e56;
+    --teal-soft:#e1f0ea;
+    --coral:#d85a30;
+    --coral-soft:#faece7;
+    --amber:#c98500;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:32px 20px 60px;}
+  header{margin-bottom:28px;}
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:30px;
+    margin:0 0 4px;
+    letter-spacing:-0.01em;
+  }
+  .sub{color:var(--ink-soft);font-size:14px;margin:0;}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;}
+  .stat .label{font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}
+  .stat .value{font-family:'Fraunces',serif;font-size:24px;font-weight:500;color:var(--ink);}
+  .stat .delta{font-size:12px;margin-top:2px;color:var(--ink-soft);}
+  .delta.up{color:var(--teal);}
+  .delta.down{color:var(--coral);}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:20px;}
+  .card h2{font-family:'Fraunces',serif;font-weight:500;font-size:17px;margin:0 0 14px;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .field{margin-bottom:12px;}
+  .field label{display:block;font-size:12px;color:var(--ink-soft);margin-bottom:5px;}
+  input[type="date"],input[type="number"],textarea{
+    width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;
+    font-family:'Inter',sans-serif;font-size:14px;color:var(--ink);background:#fdfcfa;
+  }
+  input:focus,textarea:focus{outline:none;border-color:var(--teal);}
+  textarea{resize:vertical;min-height:44px;}
+
+  .quality-row{display:flex;align-items:center;gap:10px;}
+  input[type="range"]{flex:1;accent-color:var(--teal);}
+  .quality-out{font-family:'Fraunces',serif;font-size:16px;min-width:20px;text-align:center;}
+
+  .toggles{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .toggle{
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;
+    cursor:pointer;user-select:none;color:var(--ink-soft);background:#fdfcfa;transition:.15s;
+  }
+  .toggle.active{background:var(--teal-soft);border-color:var(--teal);color:var(--teal);}
+
+  button.save{
+    width:100%;background:var(--ink);color:#fff;border:none;border-radius:10px;
+    padding:12px;font-size:14px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;
+  }
+  button.save:active{opacity:.85;}
+
+  .chart-wrap{position:relative;height:200px;margin-bottom:6px;}
+
+  .history-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;
+  }
+  .history-row:last-child{border-bottom:none;}
+  .history-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .h-date{font-weight:500;font-family:'Fraunces',serif;font-size:14px;}
+  .h-tag{color:var(--ink-faint);}
+  .pill{background:var(--coral-soft);color:var(--coral);border-radius:999px;padding:2px 8px;font-size:11px;}
+  .del{
+    border:none;background:transparent;color:var(--ink-faint);cursor:pointer;font-size:16px;
+    padding:4px 6px;line-height:1;
+  }
+  .del:hover{color:var(--coral);}
+  .empty{color:var(--ink-faint);font-size:13px;text-align:center;padding:20px 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>HRV &amp; spánek</h1>
+    <p class="sub">denní záznam, trend za posledních 30 dní</p>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="card">
+    <h2>Nový záznam</h2>
+    <div class="grid2">
+      <div class="field">
+        <label>Datum</label>
+        <input type="date" id="f-date">
+      </div>
+      <div class="field">
+        <label>HRV (ms)</label>
+        <input type="number" id="f-hrv" placeholder="např. 33">
+      </div>
+      <div class="field">
+        <label>Hodiny spánku</label>
+        <input type="number" step="0.5" id="f-hours" placeholder="např. 7.5">
+      </div>
+      <div class="field">
+        <label>Kvalita spánku</label>
+        <div class="quality-row">
+          <input type="range" min="1" max="5" step="1" value="3" id="f-quality">
+          <span class="quality-out" id="f-quality-out">3</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggles">
+      <div class="toggle" data-key="alcohol">alkohol</div>
+      <div class="toggle" data-key="training">tvrdý trénink</div>
+      <div class="toggle" data-key="routine">rutina dodržena</div>
+    </div>
+
+    <div class="field">
+      <label>Poznámka</label>
+      <textarea id="f-notes" placeholder="volitelné"></textarea>
+    </div>
+
+    <button class="save" id="save-btn">Uložit záznam</button>
+  </div>
+
+  <div class="card">
+    <h2>Trend HRV</h2>
+    <div class="chart-wrap">
+      <canvas id="hrvChart" role="img" aria-label="Graf HRV v čase za posledních 30 dní">Trend HRV podle dní.</canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Historie</h2>
+    <div id="history"></div>
+    <p class="empty" id="empty-state" style="display:none;">Zatím žádné záznamy. Přidej první výše.</p>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const STORAGE_KEY = 'hrv-sleep-entries-v1';
+let entries = [];
+let toggles = { alcohol:false, training:false, routine:false };
+
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+
+function loadEntries(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    entries = raw ? JSON.parse(raw) : [];
+  }catch(e){ entries = []; }
+  entries.sort((a,b)=>a.date.localeCompare(b.date));
+  render();
+}
+function saveEntries(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); }
+  catch(e){ console.error('storage error', e); }
+}
+function avg(arr){ if(!arr.length) return null; return arr.reduce((a,b)=>a+b,0)/arr.length; }
+
+function render(){ renderStats(); renderChart(); renderHistory(); }
+
+function renderStats(){
+  const el = document.getElementById('stats');
+  const last7 = entries.slice(-7);
+  const prev7 = entries.slice(-14,-7);
+  const hrvLast7 = avg(last7.map(e=>e.hrv).filter(v=>v!=null));
+  const hrvPrev7 = avg(prev7.map(e=>e.hrv).filter(v=>v!=null));
+  const qLast7 = avg(last7.map(e=>e.quality).filter(v=>v!=null));
+
+  let deltaHtml = '<span class="delta">–</span>';
+  if(hrvLast7!=null && hrvPrev7!=null){
+    const d = hrvLast7 - hrvPrev7;
+    const cls = d >= 0 ? 'up' : 'down';
+    deltaHtml = `<span class="delta ${cls}">${d>=0?'+':''}${d.toFixed(1)} vs. minulý týden</span>`;
+  }
+
+  el.innerHTML = `
+    <div class="stat">
+      <div class="label">HRV, 7 dní</div>
+      <div class="value">${hrvLast7!=null ? hrvLast7.toFixed(1) : '–'}</div>
+      ${deltaHtml}
+    </div>
+    <div class="stat">
+      <div class="label">Kvalita spánku</div>
+      <div class="value">${qLast7!=null ? qLast7.toFixed(1) : '–'}<span style="font-size:13px;color:var(--ink-faint);"> /5</span></div>
+      <div class="delta">7 dní</div>
+    </div>
+    <div class="stat">
+      <div class="label">Záznamy</div>
+      <div class="value">${entries.length}</div>
+      <div class="delta">celkem</div>
+    </div>
+  `;
+}
+
+let chartInstance = null;
+function renderChart(){
+  const last30 = entries.slice(-30);
+  const labels = last30.map(e=>e.date.slice(5));
+  const data = last30.map(e=>e.hrv);
+  const ctx = document.getElementById('hrvChart');
+  if(chartInstance) chartInstance.destroy();
+  chartInstance = new Chart(ctx,{
+    type:'line',
+    data:{ labels, datasets:[{
+      data, borderColor:'#0f6e56', backgroundColor:'rgba(15,110,86,0.08)',
+      fill:true, tension:0.35, pointRadius:3, pointBackgroundColor:'#0f6e56', spanGaps:true, borderWidth:2
+    }]},
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ display:false } },
+      scales:{
+        x:{ grid:{ display:false }, ticks:{ color:'#93a19c', font:{ size:11, family:'Inter' } } },
+        y:{ grid:{ color:'#e4ded2' }, ticks:{ color:'#93a19c', font:{ size:11, family:'Inter' } } }
+      }
+    }
+  });
+}
+
+function renderHistory(){
+  const container = document.getElementById('history');
+  const emptyState = document.getElementById('empty-state');
+  if(!entries.length){ container.innerHTML=''; emptyState.style.display='block'; return; }
+  emptyState.style.display='none';
+  const rows = entries.slice().reverse().slice(0,14).map(e=>{
+    const tags = [];
+    if(e.alcohol) tags.push('alkohol');
+    if(e.training) tags.push('trénink');
+    if(e.routine) tags.push('rutina');
+    const tagHtml = tags.map(t=>`<span class="pill">${t}</span>`).join(' ');
+    return `
+      <div class="history-row">
+        <div class="history-main">
+          <span class="h-date">${e.date}</span>
+          <span class="h-tag">HRV ${e.hrv ?? '–'}</span>
+          <span class="h-tag">${e.hours ?? '–'} h</span>
+          <span class="h-tag">kvalita ${e.quality ?? '–'}/5</span>
+          ${tagHtml}
+        </div>
+        <button class="del" data-date="${e.date}" aria-label="Smazat záznam ${e.date}">&times;</button>
+      </div>
+    `;
+  }).join('');
+  container.innerHTML = rows;
+  container.querySelectorAll('.del').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      entries = entries.filter(e=>e.date!==btn.dataset.date);
+      saveEntries(); render();
+    });
+  });
+}
+
+document.getElementById('f-date').value = todayStr();
+document.getElementById('f-quality').addEventListener('input', e=>{
+  document.getElementById('f-quality-out').textContent = e.target.value;
+});
+document.querySelectorAll('.toggle').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    const key = t.dataset.key;
+    toggles[key] = !toggles[key];
+    t.classList.toggle('active', toggles[key]);
+  });
+});
+
+document.getElementById('save-btn').addEventListener('click', ()=>{
+  const dateVal = document.getElementById('f-date').value || todayStr();
+  const hrv = parseFloat(document.getElementById('f-hrv').value);
+  const hours = parseFloat(document.getElementById('f-hours').value);
+  const quality = parseInt(document.getElementById('f-quality').value);
+  const notes = document.getElementById('f-notes').value;
+
+  entries = entries.filter(e=>e.date!==dateVal);
+  entries.push({
+    date: dateVal,
+    hrv: isNaN(hrv) ? null : hrv,
+    hours: isNaN(hours) ? null : hours,
+    quality: isNaN(quality) ? null : quality,
+    alcohol: toggles.alcohol, training: toggles.training, routine: toggles.routine,
+    notes
+  });
+  entries.sort((a,b)=>a.date.localeCompare(b.date));
+  saveEntries(); render();
+
+  document.getElementById('f-hrv').value='';
+  document.getElementById('f-hours').value='';
+  document.getElementById('f-quality').value=3;
+  document.getElementById('f-quality-out').textContent='3';
+  document.getElementById('f-notes').value='';
+  toggles={alcohol:false,training:false,routine:false};
+  document.querySelectorAll('.toggle').forEach(t=>t.classList.remove('active'));
+});
+
+loadEntries();
+</script>
+</body>
+</html>
